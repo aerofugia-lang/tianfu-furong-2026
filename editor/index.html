@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>天府芙蓉园 · 公众号粉红排版工坊</title>
+  <style>
+    /* 思源宋体（Noto Serif SC / Source Han Serif SC，SIL OFL 1.1 免费商用）& 思源黑体 */
+    @font-face {
+      font-family: 'Source Han Serif SC';
+      src: url('../assets/fonts/noto-serif-sc-500.woff2') format('woff2');
+      font-weight: 400 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Source Han Serif SC';
+      src: url('../assets/fonts/noto-serif-sc-700.woff2') format('woff2');
+      font-weight: 600 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Noto Serif SC';
+      src: url('../assets/fonts/noto-serif-sc-500.woff2') format('woff2');
+      font-weight: 400 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Noto Serif SC';
+      src: url('../assets/fonts/noto-serif-sc-700.woff2') format('woff2');
+      font-weight: 600 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Source Han Sans SC';
+      src: url('/shared/fonts/noto-sans-sc-chinese-simplified-400-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Source Han Sans SC';
+      src: url('/shared/fonts/noto-sans-sc-chinese-simplified-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #FDF6F8;
+      --panel: #FFFFFF;
+      --border: #F2D7E1;
+      --border-soft: #F9E9EF;
+      --primary: #D4527E;
+      --primary-deep: #B53A64;
+      --primary-soft: #FFF0F5;
+      --ink: #312128;
+      --muted: #8A717B;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 顶部栏 */
+    .topbar {
+      height: 58px;
+      flex: 0 0 58px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 50;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #F497B6, #D4527E);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      box-shadow: 0 3px 10px rgba(212, 82, 126, 0.25);
+    }
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .brand-text p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .control-select {
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      cursor: pointer;
+      outline: none;
+    }
+    .control-select:focus { border-color: var(--primary); }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 12px;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .toggle-pill input { accent-color: var(--primary); cursor: pointer; }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s;
+    }
+    .btn:hover { background: var(--primary-soft); border-color: #E8B1C4; }
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #EB7BA2, #D4527E);
+      color: #fff;
+      padding: 0 20px;
+      box-shadow: 0 3px 12px rgba(212, 82, 126, 0.28);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #E26994, #C4426F);
+      transform: translateY(-1px);
+    }
+    .btn-primary.copied {
+      background: linear-gradient(135deg, #10B981, #059669);
+      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    /* 主工作区 */
+    .workspace {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      min-height: 0;
+    }
+    @media (max-width: 1020px) {
+      .workspace { grid-template-columns: 1fr 410px; }
+    }
+
+    /* 左侧编辑区 */
+    .editor-pane {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      background: #FFFFFF;
+      min-height: 0;
+    }
+    .snippet-bar {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      background: #FFFBFD;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .snippet-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #6B3C4E;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .snippet-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-deep);
+    }
+    .snippet-btn.upload {
+      background: var(--primary-soft);
+      border-color: #EFAFC5;
+      color: var(--primary-deep);
+      font-weight: 600;
+    }
+    .editor-wrap {
+      flex: 1 1 auto;
+      position: relative;
+      display: flex;
+      min-height: 0;
+    }
+    #mdInput {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 18px 20px 60px;
+      font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #2D2227;
+      background: #FFFFFF;
+    }
+    .drop-hint {
+      position: absolute;
+      inset: 12px;
+      border: 2px dashed var(--primary);
+      border-radius: 12px;
+      background: rgba(255, 240, 245, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-deep);
+      pointer-events: none;
+    }
+    .editor-wrap.dragover .drop-hint { display: flex; }
+
+    .editor-status {
+      height: 32px;
+      flex: 0 0 32px;
+      border-top: 1px solid var(--border-soft);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      background: #FFFDFE;
+    }
+
+    /* 右侧预览区 */
+    .preview-pane {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(180deg, #FBF0F4 0%, #F4ECEF 100%);
+      overflow-y: auto;
+      padding: 18px 18px 60px;
+      min-height: 0;
+    }
+    .preview-subbar {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 420px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 1px solid #F3DCE4;
+      box-shadow: 0 12px 34px rgba(180, 82, 118, 0.10);
+      padding: 20px 16px 32px;
+    }
+    .wx-header {
+      padding: 0 5px 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #F6E6EC;
+    }
+    .wx-header h2 {
+      font-size: 19px;
+      line-height: 1.45;
+      color: #222;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .wx-header .wx-meta {
+      font-size: 12px;
+      color: #999;
+      display: flex;
+      gap: 10px;
+    }
+    .wx-header .wx-mp { color: #576B95; font-weight: 500; }
+
+    /* 设置弹窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 22, 32, 0.36);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 460px;
+      max-width: 92vw;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 22px;
+      box-shadow: 0 18px 48px rgba(45, 22, 32, 0.18);
+    }
+    .modal-card h3 {
+      font-size: 16px;
+      color: var(--primary-deep);
+      margin-bottom: 14px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .field input {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--primary); }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a href="/brand-tools/" title="返回蓉城品牌工作台" style="text-decoration:none;"><div class="brand-icon" style="background:#FFF0F5;border:1px solid #F2D7E1;"><img src="https://aerofugia-lang.github.io/tianfu-furong-2026/assets/hibiscus-icon.png?v=20261225d" alt="芙蓉花" style="width:22px;height:22px;display:block;"></div></a>
+      <div class="brand-text">
+        <h1>天府芙蓉园 · 公众号排版工坊</h1>
+        <p>芙蓉粉定制版 · 100% 微信内联样式 · 一键复制粘贴</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <select id="presetSelect" class="control-select" title="切换芙蓉粉主题深浅">
+        <option value="zui-furong">🌸 醉芙蓉 · 经典雅粉</option>
+        <option value="ying-chun">🌷 浅樱初绽 · 清透柔粉</option>
+        <option value="jin-guan">🌺 花重锦官 · 国风烟粉</option>
+      </select>
+      <label class="toggle-pill"><input type="checkbox" id="optBanner" checked> 顶部头图</label>
+      <label class="toggle-pill"><input type="checkbox" id="optFollow" checked> 关注名片</label>
+      <label class="toggle-pill"><input type="checkbox" id="optAutoGroup" checked> 连图自动排</label>
+      <button class="btn" onclick="openSettings()">⚙️ 品牌配置</button>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="../" style="text-decoration:none;">📖 查看最终版年报</a>
+      <button class="btn" onclick="exportStandaloneHtml()">💾 导出预览页</button>
+      <button class="btn btn-primary" id="copyBtn" onclick="copyForWechat()">📋 一键复制到公众号</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor-pane">
+      <div class="snippet-bar">
+        <button class="snippet-btn" onclick="insertSnippet('lead')">+ 柔光导语</button>
+        <button class="snippet-btn" onclick="insertSnippet('arch')">+ 拱门双行章头</button>
+        <button class="snippet-btn" onclick="insertSnippet('h3')">+ 芙蓉小标题</button>
+        <button class="snippet-btn" onclick="insertSnippet('overlap')">+ 错位双图</button>
+        <button class="snippet-btn" onclick="insertSnippet('grid2')">+ 并排双图</button>
+        <button class="snippet-btn" onclick="insertSnippet('grid4')">+ 四宫格</button>
+        <button class="snippet-btn" onclick="insertSnippet('swipe')">+ 左滑相册</button>
+        <button class="snippet-btn" onclick="insertSnippet('stats')">+ 数据卡</button>
+        <button class="snippet-btn" onclick="insertSnippet('steps')">+ 编号展望</button>
+        <button class="snippet-btn" onclick="insertSnippet('honor')">+ 荣誉卡</button>
+        <button class="snippet-btn" onclick="insertSnippet('ending')">+ 诗意收尾</button>
+        <button class="snippet-btn" onclick="insertSnippet('history')">+ 往期回顾</button>
+        <button class="snippet-btn" onclick="insertSnippet('more')">+ 拓展阅读</button>
+        <button class="snippet-btn upload" onclick="document.getElementById('imgFileInput').click()">🖼️ 上传本地图</button>
+        <button class="snippet-btn" onclick="loadReport2026()" title="载入2026年度回顾精简最终版">📄 载入2026年报</button>
+        <button class="snippet-btn" onclick="resetDemo()" title="恢复通用演示样稿">↺ 演示样稿</button>
+        <input type="file" id="imgFileInput" accept="image/*" multiple style="display:none" onchange="handleFiles(this.files)">
+      </div>
+
+      <div class="editor-wrap" id="editorWrap">
+        <textarea id="mdInput" spellcheck="false" placeholder="在这里粘贴文章内容或 Markdown，也可直接拖拽本地图片进来..."></textarea>
+        <div class="drop-hint">松开鼠标即可插入图片到当前位置 🌸</div>
+      </div>
+
+      <div class="editor-status">
+        <span id="statusCounts">字数：0 · 图片：0 张</span>
+        <span>提示：**玫红加粗** · ==花蕊珊瑚橙强调== · ## 主标题 | 副标题</span>
+      </div>
+    </section>
+
+    <section class="preview-pane">
+      <div class="preview-subbar">
+        <span>📱 微信公众号实时预览（390px 标准屏）</span>
+        <span id="presetHint">醉芙蓉 · 经典雅粉</span>
+      </div>
+
+      <div class="phone-frame">
+        <div class="wx-header">
+          <h2 id="previewTitle">天府芙蓉园推送预览</h2>
+          <div class="wx-meta">
+            <span class="wx-mp" id="previewMpName">天府芙蓉园</span>
+            <span>四川成都</span>
+          </div>
+        </div>
+        <div id="articleContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 品牌与官方图床配置弹窗 -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <h3>✿ 天府芙蓉园品牌配置（自动保存在本地浏览器）</h3>
+      <div class="field">
+        <label>品牌主标题</label>
+        <input id="cfgBrandTitle" placeholder="天府芙蓉园">
+      </div>
+      <div class="field">
+        <label>品牌标语</label>
+        <input id="cfgBrandSlogan" placeholder="花重锦官 · 醉美芙蓉">
+      </div>
+      <div class="field">
+        <label>自定义顶部官方头图 URL（留空则使用默认纯 CSS 芙蓉粉头图）</label>
+        <input id="cfgBannerUrl" placeholder="https://mmbiz.qpic.cn/...">
+      </div>
+      <div class="field">
+        <label>官方公众号二维码图片 URL（留空则显示点赞在看转发互动卡）</label>
+        <input id="cfgQrUrl" placeholder="https://mmbiz.qpic.cn/...">
+      </div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeSettings()">取消</button>
+        <button class="btn btn-primary" onclick="saveSettings()">保存并应用</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FURONG_PRESETS = {
+      'zui-furong': {
+        id: 'zui-furong',
+        name: '醉芙蓉 · 经典雅粉',
+        primary: '#D4527E',
+        primaryDeep: '#B83B66',
+        warmAccent: '#E86F52',
+        bodyText: '#3E3E3E',
+        captionGray: '#888888',
+        titleInk: '#2B1D23',
+        leadGradient: 'linear-gradient(0deg, rgba(255, 236, 230, 0.28) 0%, rgba(244, 143, 177, 0.22) 88%)',
+        archGradient: 'linear-gradient(180deg, rgba(242, 134, 174, 0.78) 0%, rgba(252, 194, 214, 0.34) 64%, rgba(255, 255, 255, 0) 100%)',
+        highlightBar: '#FCE3EC',
+        softBg: '#FFF5F8',
+        softBgAlt: '#FFF9FB',
+        borderPink: '#F5C6D6',
+        borderLight: '#FADCE6',
+        triangleColor: '#EB7CA3',
+        dotColor: '#F08CAF',
+        badgeGradient: 'linear-gradient(45deg, #F69BB9 0%, #D4527E 100%)',
+        badgeCutColor: '#D4527E',
+        lineColor: '#F0A6C0',
+        bannerGradient: 'linear-gradient(180deg, rgba(244, 143, 177, 0.28) 0%, rgba(255, 240, 246, 0.65) 58%, rgba(255, 253, 254, 0.98) 100%)',
+        followGradient: 'linear-gradient(180deg, #FFF7FA 0%, #FFEAF2 55%, #FDD9E6 100%)',
+      },
+      'ying-chun': {
+        id: 'ying-chun',
+        name: '浅樱初绽 · 清透柔粉',
+        primary: '#E0648F',
+        primaryDeep: '#C44874',
+        warmAccent: '#F0835A',
+        bodyText: '#3E3E3E',
+        captionGray: '#888888',
+        titleInk: '#2E1F25',
+        leadGradient: 'linear-gradient(0deg, rgba(255, 244, 234, 0.30) 0%, rgba(255, 168, 198, 0.22) 88%)',
+        archGradient: 'linear-gradient(180deg, rgba(255, 152, 188, 0.76) 0%, rgba(255, 206, 224, 0.32) 64%, rgba(255, 255, 255, 0) 100%)',
+        highlightBar: '#FFF0E6',
+        softBg: '#FFF7FA',
+        softBgAlt: '#FFFBFD',
+        borderPink: '#F8CEDD',
+        borderLight: '#FCE2EC',
+        triangleColor: '#F38DB1',
+        dotColor: '#F49BB9',
+        badgeGradient: 'linear-gradient(45deg, #FFADC8 0%, #E0648F 100%)',
+        badgeCutColor: '#E0648F',
+        lineColor: '#F4B0C8',
+        bannerGradient: 'linear-gradient(180deg, rgba(255, 165, 196, 0.30) 0%, rgba(255, 244, 248, 0.65) 58%, rgba(255, 254, 254, 0.98) 100%)',
+        followGradient: 'linear-gradient(180deg, #FFF9FB 0%, #FFEFF5 55%, #FFE0EC 100%)',
+      },
+      'jin-guan': {
+        id: 'jin-guan',
+        name: '花重锦官 · 国风烟粉',
+        primary: '#C2466F',
+        primaryDeep: '#A13158',
+        warmAccent: '#D97448',
+        bodyText: '#3E3E3E',
+        captionGray: '#888888',
+        titleInk: '#26181E',
+        leadGradient: 'linear-gradient(0deg, rgba(253, 236, 226, 0.34) 0%, rgba(226, 128, 160, 0.20) 88%)',
+        archGradient: 'linear-gradient(180deg, rgba(224, 118, 154, 0.74) 0%, rgba(244, 182, 202, 0.30) 64%, rgba(255, 255, 255, 0) 100%)',
+        highlightBar: '#FDECE4',
+        softBg: '#FDF4F7',
+        softBgAlt: '#FFF9FA',
+        borderPink: '#ECBDCE',
+        borderLight: '#F5D5E0',
+        triangleColor: '#D6698F',
+        dotColor: '#DD7B9E',
+        badgeGradient: 'linear-gradient(45deg, #E889AA 0%, #C2466F 100%)',
+        badgeCutColor: '#C2466F',
+        lineColor: '#E59CB6',
+        bannerGradient: 'linear-gradient(180deg, rgba(224, 122, 156, 0.26) 0%, rgba(252, 240, 244, 0.65) 58%, rgba(255, 253, 253, 0.98) 100%)',
+        followGradient: 'linear-gradient(180deg, #FDF6F8 0%, #FAE5EC 55%, #F5D1DF 100%)',
+      }
+    };
+
+    const BODY_FONT = "'Source Han Sans SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif";
+    const SERIF_FONT = "'Source Han Serif SC', 'Noto Serif SC', 'Source Han Serif CN', serif";
+    const HIBISCUS_ICON = 'https://aerofugia-lang.github.io/tianfu-furong-2026/assets/hibiscus-icon.png?v=20261225d';
+    const renderHibiscus = (size = 16, extra = '') => `<img src="${HIBISCUS_ICON}" alt="芙蓉花" style="display: inline-block; width: ${size}px; height: ${size}px; vertical-align: ${size >= 20 ? 'middle' : '-3px'}; border: 0; margin: 0 2px; ${extra}" />`;
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function parseFrontmatter(md) {
+      const normalized = (md || '').replace(/\r\n/g, '\n');
+      const m = normalized.match(/^---\n([\s\S]*?)\n---\n?/);
+      if (!m) return { meta: {}, body: normalized };
+      const meta = {};
+      for (const line of m[1].split('\n')) {
+        const t = line.trim();
+        if (!t || t.startsWith('#')) continue;
+        const idx = t.indexOf(':');
+        if (idx === -1) continue;
+        const k = t.slice(0, idx).trim();
+        let v = t.slice(idx + 1).trim();
+        if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
+        else if (v === 'true') v = true;
+        else if (v === 'false') v = false;
+        meta[k] = v;
+      }
+      return { meta, body: normalized.slice(m[0].length) };
+    }
+
+    function renderInline(text, theme) {
+      let out = escapeHtml(text);
+      out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) =>
+        `<a href="${url.replace(/"/g, '&quot;')}" target="_blank" style="color: ${theme.primary}; text-decoration: none; border-bottom: 1px solid ${theme.borderPink}; font-weight: 500;">${label}</a>`
+      );
+      out = out.replace(/==([^=]+)==/g, (_, inner) => `<strong style="color: ${theme.warmAccent}; font-weight: bold;">${inner}</strong>`);
+      out = out.replace(/\*\*([^*]+)\*\*/g, (_, inner) => `<strong style="color: ${theme.primary}; font-weight: bold;">${inner}</strong>`);
+      out = out.replace(/`([^`]+)`/g, (_, inner) => `<span style="background-color: ${theme.softBg}; color: ${theme.primaryDeep}; padding: 1px 6px; border-radius: 4px; font-size: 13px; border: 1px solid ${theme.borderLight};">${inner}</span>`);
+      out = out.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, (_, pre, inner) => `${pre}<em style="color: #6B555E; font-style: italic;">${inner}</em>`);
+      return out;
+    }
+
+    function extractImages(lines) {
+      const imgs = [];
+      const re = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g;
+      for (const l of lines) {
+        let m;
+        while ((m = re.exec(l)) !== null) imgs.push({ alt: m[1].trim(), src: m[2].trim(), title: (m[3] || '').trim() });
+      }
+      return imgs;
+    }
+
+    function renderFurongMarkdown(md, opts) {
+      const { meta, body } = parseFrontmatter(md);
+      const theme = FURONG_PRESETS[opts.preset || meta.preset || 'zui-furong'] || FURONG_PRESETS['zui-furong'];
+      const brandTitle = opts.brandTitle || meta.brandTitle || '天府芙蓉园';
+      const brandSlogan = opts.brandSlogan || meta.brandSlogan || '花重锦官 · 醉美芙蓉';
+      const brandEn = meta.brandEn || 'TIANFU HIBISCUS PARK · CHENGDU';
+      const bannerImage = opts.bannerImage || meta.bannerImage || '';
+      const qrImage = opts.qrImage || meta.qrImage || '';
+
+      let imageCount = 0;
+      const makeImg = (img, style) => {
+        imageCount++;
+        return `<img src="${img.src.replace(/"/g, '&quot;')}" alt="${escapeHtml(img.alt || '天府芙蓉园')}" referrerpolicy="no-referrer" style="${style}" />`;
+      };
+      const makeCap = cap => cap ? `<p style="margin: 8px 0 18px 0; padding: 0; text-align: center; font-family: ${BODY_FONT}; font-size: 12px; line-height: 1.7; letter-spacing: 1px; color: ${theme.captionGray};">${escapeHtml(cap)}</p>` : '';
+
+      const renderLead = (paras, title = '') => {
+        const inner = paras.map((p, idx) => `<p style="margin: 0 0 ${idx < paras.length - 1 ? '14px' : '0px'} 0; padding: 0; font-family: ${BODY_FONT}; font-size: 15px; line-height: 2; letter-spacing: 2px; color: ${theme.bodyText}; text-align: justify;">${renderInline(p, theme)}</p>`).join('');
+        if (title) {
+          return `<section style="margin: 12px 0 22px 0; padding: 18px 20px 14px 20px; background-image: ${theme.leadGradient}; border: 1px solid ${theme.borderLight}; border-radius: 12px; box-sizing: border-box;"><section style="display: flex; flex-flow: row nowrap; align-items: center; margin: 0 0 12px 0;"><span style="display: inline-block; font-family: Georgia, 'Times New Roman', 'Songti SC', serif; font-size: 46px; font-weight: 700; line-height: 0.72; color: ${theme.dotColor}; margin-right: 8px; padding-top: 10px;">“</span><span style="display: inline-block; padding: 3px 12px 3px 8px; border-radius: 999px; background-color: rgba(255,255,255,0.86); border: 1px solid ${theme.borderPink}; color: ${theme.primaryDeep}; font-family: ${BODY_FONT}; font-size: 12.5px; font-weight: 700; letter-spacing: 1.5px; white-space: nowrap;">${renderHibiscus(16, 'margin: 0 4px 0 0;')}${escapeHtml(title)}</span><section style="flex: 1 1 auto; height: 1px; background-color: ${theme.borderPink}; margin-left: 10px; opacity: 0.65;"></section></section><section style="padding: 0 4px;">${inner}</section><p style="margin: 4px 0 -2px 0; padding-right: 2px; text-align: right; font-family: Georgia, 'Times New Roman', 'Songti SC', serif; font-size: 32px; font-weight: 700; line-height: 0.65; color: ${theme.borderPink};">”</p></section>`;
+        }
+        return `<section style="margin: 10px 0 22px 0; padding: 22px 20px; background-image: ${theme.leadGradient}; border-radius: 4px; box-sizing: border-box;">${inner}</section>`;
+      };
+
+      const renderArch = raw => {
+        const sep = raw.trim().match(/^(.+?)\s*(?:\||｜|\/\/)\s*(.+)$/);
+        if (sep) {
+          return `<section style="margin: 32px 0 22px 0; text-align: center; box-sizing: border-box;"><section style="display: flex; justify-content: flex-end; padding-right: 10%; box-sizing: border-box;"><section style="width: 78px; height: 92px; border-radius: 39px 39px 0 0; background-image: ${theme.archGradient}; box-sizing: border-box;"></section></section><section style="margin-top: -68px; padding: 0 6px; text-align: center; box-sizing: border-box;"><p style="margin: 0 0 6px 0; padding: 0; font-family: ${SERIF_FONT}; font-size: 22px; font-weight: 600; color: ${theme.titleInk}; letter-spacing: 2px; line-height: 1.45; text-align: center;">${escapeHtml(sep[1].trim())}</p><p style="margin: 0; padding: 0; font-family: ${SERIF_FONT}; font-size: 18px; font-weight: 500; color: ${theme.titleInk}; letter-spacing: 1.5px; line-height: 1.5; text-align: center;"><span style="display: inline-block; padding: 0 10px 2px 10px; background-image: linear-gradient(180deg, rgba(255,255,255,0) 50%, ${theme.highlightBar} 50%, ${theme.highlightBar} 100%);">${escapeHtml(sep[2].trim())}</span></p></section></section>`;
+        }
+        return `<section style="margin: 30px 0 20px 0; text-align: center; box-sizing: border-box;"><section style="display: flex; justify-content: flex-end; padding-right: 12%; box-sizing: border-box;"><section style="width: 72px; height: 74px; border-radius: 36px 36px 0 0; background-image: ${theme.archGradient}; box-sizing: border-box;"></section></section><section style="margin-top: -46px; padding: 0 6px; text-align: center; box-sizing: border-box;"><p style="margin: 0; padding: 0; font-family: ${SERIF_FONT}; font-size: 21px; font-weight: 600; color: ${theme.titleInk}; letter-spacing: 2px; line-height: 1.5; text-align: center;"><span style="display: inline-block; padding: 0 16px 2px 16px; background-image: linear-gradient(180deg, rgba(255,255,255,0) 50%, ${theme.highlightBar} 50%, ${theme.highlightBar} 100%);">${escapeHtml(raw.trim())}</span></p></section></section>`;
+      };
+
+      const renderSingleImg = img => { const hasC = img.alt && img.alt !== '图片'; return `<section style="margin: 14px 0 ${hasC ? '0' : '18px'} 0; text-align: center; line-height: 0; box-sizing: border-box;">${makeImg(img, 'width: 100%; height: auto; display: block; border-radius: 4px; vertical-align: bottom;')}</section>${hasC ? makeCap(img.alt) : ''}`; };
+
+      const renderOverlap = (imgs, cap) => {
+        if (imgs.length < 2) return imgs.map(renderSingleImg).join('');
+        const [a, b] = imgs;
+        const text = cap || [a.alt, b.alt].filter(x => x && x !== '图片').join(' · ') || '园中一隅';
+        return `<section style="margin: 14px 0 18px 0; box-sizing: border-box;"><section style="display: flex; flex-flow: row nowrap; justify-content: flex-start; align-items: flex-end; box-sizing: border-box;"><section style="display: inline-block; vertical-align: bottom; flex: 1 1 54%; width: 54%; box-sizing: border-box;"><section style="border-radius: 13px; overflow: hidden; line-height: 0; box-sizing: border-box;">${makeImg(a, 'vertical-align: middle; max-width: 100%; width: 100%; height: auto; display: block;')}</section></section><section style="display: inline-block; vertical-align: bottom; flex: 1 1 56%; width: 56%; margin: 0 0 0 -46px; box-sizing: border-box;"><section style="margin: 0 0 10px 0; border: 2px solid #FFFFFF; border-radius: 18px; overflow: hidden; line-height: 0; box-sizing: border-box;">${makeImg(b, 'vertical-align: middle; max-width: 100%; width: 100%; height: auto; display: block;')}</section><section style="display: flex; flex-flow: row nowrap; align-items: center; margin: 8px 0 0 54px; box-sizing: border-box;"><section style="flex: 0 0 auto; width: 24px; height: 24px; background-color: ${theme.softBg}; border-top-left-radius: 8px; border-bottom-right-radius: 8px; text-align: center; line-height: 24px; box-sizing: border-box;"><span style="display: inline-block; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 7px; border-color: transparent transparent transparent ${theme.triangleColor}; vertical-align: middle; margin-left: 2px;"></span></section><section style="flex: 1 1 auto; padding-left: 8px; box-sizing: border-box;"><p style="margin: 0; padding: 0; font-family: ${BODY_FONT}; font-size: 12px; line-height: 1.5; letter-spacing: 1px; color: ${theme.captionGray}; text-align: left;">${escapeHtml(text)}</p></section></section></section></section></section>`;
+      };
+
+      const renderGrid2 = (imgs, cap) => {
+        const rows = [];
+        for (let k = 0; k < imgs.length; k += 2) {
+          const pair = imgs.slice(k, k + 2);
+          if (pair.length === 1) { rows.push(renderSingleImg(pair[0])); continue; }
+          rows.push(`<section style="display: flex; flex-flow: row nowrap; justify-content: flex-start; margin: ${k === 0 ? '0px' : '10px'} 0 0 0; box-sizing: border-box;"><section style="display: inline-block; vertical-align: top; width: 50%; flex: 0 0 50%; padding: 0 5px 0 0; line-height: 0; box-sizing: border-box;">${makeImg(pair[0], 'width: 100%; height: auto; display: block; border-radius: 4px;')}</section><section style="display: inline-block; vertical-align: top; width: 50%; flex: 0 0 50%; padding: 0 0 0 5px; line-height: 0; box-sizing: border-box;">${makeImg(pair[1], 'width: 100%; height: auto; display: block; border-radius: 4px;')}</section></section>`);
+        }
+        return `<section style="margin: 14px 0 ${cap ? '0' : '18px'} 0; box-sizing: border-box;">${rows.join('')}</section>${makeCap(cap)}`;
+      };
+
+      const renderSwipe = (imgs, cap) => {
+        if (!imgs.length) return '';
+        const total = Math.max(160, imgs.length * 80);
+        const itemW = (100 / imgs.length).toFixed(4);
+        const hint = cap ? `${cap} · ←向左滑动查看更多` : '←向左滑动查看更多';
+        return `<section style="margin: 14px 0 0 0; box-sizing: border-box;"><section style="display: block; width: 100%; overflow-x: auto; box-sizing: border-box;"><section style="width: ${total}%; max-width: ${total}% !important; font-size: 0; line-height: 0; box-sizing: border-box;">${imgs.map(img => `<section style="display: inline-block; vertical-align: top; width: ${itemW}%; padding: 0 5px; box-sizing: border-box;"><section style="line-height: 0;">${makeImg(img, 'width: 100%; height: auto; display: block; border-radius: 6px;')}</section></section>`).join('')}</section></section></section><p style="margin: 8px 0 18px 0; padding: 0; text-align: center; font-family: ${BODY_FONT}; font-size: 12px; letter-spacing: 1px; color: ${theme.captionGray};">${escapeHtml(hint)}</p>`;
+      };
+
+      const renderFollow = () => {
+        if (!opts.showFollowCard) return '';
+        const qrHtml = qrImage
+          ? `<section style="margin: 14px auto 8px auto; width: 144px; padding: 8px; background-color: #FFFFFF; border-radius: 10px; border: 1px solid ${theme.borderPink}; line-height: 0; box-sizing: border-box;"><img src="${escapeHtml(qrImage)}" alt="官方二维码" style="width: 100%; height: auto; display: block;" /></section>`
+          : `<section style="margin: 14px auto 8px auto; padding: 14px 16px; background-color: rgba(255, 255, 255, 0.88); border-radius: 10px; border: 1px dashed ${theme.borderPink}; text-align: center; box-sizing: border-box;"><p style="margin: 0 0 8px 0; font-family: ${BODY_FONT}; font-size: 13px; color: #7C636C; letter-spacing: 1.5px; text-align: center; line-height: 1.6;">喜欢这期芙蓉园好景，记得点亮文末</p><p style="margin: 0; font-family: ${BODY_FONT}; font-size: 14px; font-weight: bold; color: ${theme.primaryDeep}; letter-spacing: 2px; text-align: center; line-height: 1.6; white-space: nowrap;">${renderHibiscus(18, 'margin: 0 6px 0 0;')}点赞 · 在看 · 转发${renderHibiscus(18, 'margin: 0 0 0 6px;')}</p></section>`;
+        return `<section style="margin: 26px 0 22px 0; padding: 22px 18px 20px 18px; background-image: ${theme.followGradient}; border-radius: 12px; border: 1px solid ${theme.borderLight}; text-align: center; box-sizing: border-box;"><p style="margin: 0 0 8px 0; font-family: ${BODY_FONT}; font-size: 13px; letter-spacing: 3px; color: ${theme.primary}; font-weight: bold; text-align: center;">长按关注</p><section style="display: inline-block; padding: 5px 20px; border-radius: 20px; background-image: ${theme.badgeGradient}; box-sizing: border-box;"><span style="font-family: ${BODY_FONT}; font-size: 13px; font-weight: bold; letter-spacing: 2px; color: #FFFFFF;">长按关注 · 遇见${escapeHtml(brandTitle)}</span></section><p style="margin: 6px 0 0 0; font-size: 10px; color: ${theme.primary}; line-height: 1;">▼</p>${qrHtml}<p style="margin: 8px 0 0 0; font-family: ${BODY_FONT}; font-size: 12px; letter-spacing: 1px; color: #7C636C; text-align: center; line-height: 1.6;">获取最新花期预报、游园活动与锦官城四时好景</p></section>`;
+      };
+
+      const renderHistory = lines => {
+        const items = lines.map(l => l.trim().replace(/^[-*•●]\s*/, '')).filter(Boolean);
+        if (!items.length) return '';
+        const list = items.map(it => {
+          const lm = it.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+          const inner = lm ? `<a href="${escapeHtml(lm[2])}" target="_blank" style="color: #56454C; text-decoration: none;">${escapeHtml(lm[1])}</a>` : `<span style="color: #56454C;">${escapeHtml(it)}</span>`;
+          return `<section style="padding: 8px 4px; border-bottom: 1px solid ${theme.borderLight}; text-align: left; box-sizing: border-box;"><p style="margin: 0; padding: 0; font-family: ${BODY_FONT}; font-size: 13px; line-height: 1.75; letter-spacing: 1px; text-align: justify;"><span style="color: ${theme.dotColor}; margin-right: 6px;">●</span>${inner}</p></section>`;
+        }).join('');
+        return `<section style="margin: 24px 0 22px 0; box-sizing: border-box;"><section style="display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 8px; box-sizing: border-box;"><section style="display: inline-block; padding: 4px 14px; border: 1px solid ${theme.borderPink}; background-color: ${theme.softBg}; border-radius: 4px;"><span style="font-family: ${SERIF_FONT}; font-size: 15px; font-weight: bold; letter-spacing: 3px; color: ${theme.primary};">${renderHibiscus(15, 'margin: 0 4px 0 0;')}往期回顾</span></section><section style="flex: 1 1 auto; height: 1px; margin: 0 0 10px 10px; background-color: ${theme.borderLight};"></section><section style="flex: 0 0 auto; width: 22px; height: 22px; border-top: 1px solid ${theme.borderPink}; border-right: 1px solid ${theme.borderPink}; border-top-right-radius: 12px; margin-bottom: -11px; box-sizing: border-box;"></section></section><section style="padding: 4px 10px 10px 10px; box-sizing: border-box;">${list}</section></section>`;
+      };
+
+      const renderMore = lines => {
+        const items = lines.map(l => l.trim().replace(/^[-*•●]\s*/, '')).filter(Boolean);
+        const divider = `<section style="margin: 24px 0 16px 0; display: flex; flex-flow: row nowrap; align-items: center; justify-content: center; box-sizing: border-box;"><section style="flex: 1 1 auto; height: 1px; background-color: ${theme.lineColor};"></section><section style="flex: 0 0 auto; display: flex; flex-flow: row nowrap; align-items: flex-end; padding: 0 10px; box-sizing: border-box;"><section style="height: 22px; line-height: 22px; padding: 0 10px; background-image: ${theme.badgeGradient};"><span style="font-family: ${BODY_FONT}; font-size: 12px; font-weight: bold; letter-spacing: 2px; color: #FFFFFF; line-height: 22px; display: inline-block;">拓展阅读</span></section><section style="width: 0; height: 0; border-style: solid; border-width: 0 0 22px 10px; border-color: transparent transparent transparent ${theme.badgeCutColor};"></section><section style="width: 7px; height: 7px; border-radius: 50%; background-image: ${theme.badgeGradient}; margin-left: 3px; margin-bottom: 1px;"></section></section><section style="flex: 1 1 auto; height: 1px; background-color: ${theme.lineColor};"></section></section>`;
+        const cards = items.map(it => {
+          const parts = it.split(/\s*(?:\||｜)\s*/);
+          const lm = (parts[0] || '').match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+          const title = lm ? lm[1] : (parts[0] || '');
+          const href = lm ? lm[2] : '';
+          const sub = parts[1] || '点击进入专题合集 →';
+          const box = `<section style="margin: 0 0 10px 0; padding: 14px 18px; background-image: linear-gradient(90deg, ${theme.softBg} 0%, #FFFFFF 65%, ${theme.softBgAlt} 100%); border: 1px solid ${theme.borderLight}; border-left: 4px solid ${theme.primary}; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box;"><section style="text-align: left;"><p style="margin: 0 0 2px 0; font-family: ${SERIF_FONT}; font-size: 16px; font-weight: bold; letter-spacing: 2px; color: ${theme.primaryDeep};">${escapeHtml(title)}</p><p style="margin: 0; font-family: ${BODY_FONT}; font-size: 12px; letter-spacing: 1px; color: ${theme.captionGray};">${escapeHtml(sub)}</p></section><section style="flex: 0 0 auto; line-height: 0;">${renderHibiscus(18)}</section></section>`;
+          return href ? `<a href="${escapeHtml(href)}" target="_blank" style="text-decoration: none; display: block;">${box}</a>` : box;
+        }).join('');
+        return `<section style="margin: 0 0 16px 0; box-sizing: border-box;">${divider}${cards}</section>`;
+      };
+
+      const renderStats = lines => {
+        const cards = lines.map(l => l.trim().replace(/^[-*•●]\s*/, '')).filter(Boolean).map(l => {
+          const p = l.split(/\s*(?:\||｜)\s*/);
+          return { num: p[0] || '', label: p[1] || '', desc: p[2] || '' };
+        });
+        if (!cards.length) return '';
+        const rows = [];
+        for (let k = 0; k < cards.length; k += 2) {
+          const pair = cards.slice(k, k + 2);
+          rows.push(`<section style="display: flex; flex-flow: row nowrap; align-items: stretch; margin: 0 0 10px 0; box-sizing: border-box;">${pair.map((c, j) => `<section style="display: inline-block; vertical-align: stretch; ${pair.length === 2 ? 'width: 50%; flex: 0 0 50%;' : 'width: 100%; flex: 0 0 100%;'} ${pair.length === 2 ? (j === 0 ? 'padding: 0 5px 0 0;' : 'padding: 0 0 0 5px;') : ''} box-sizing: border-box;"><section style="height: 100%; padding: 14px 12px 13px 12px; background-image: linear-gradient(180deg, ${theme.softBg} 0%, #FFFFFF 100%); border: 1px solid ${theme.borderLight}; border-top: 3px solid ${theme.primary}; border-radius: 8px; text-align: center; box-sizing: border-box;"><p style="margin: 0 0 4px 0; font-family: ${SERIF_FONT}; font-size: 22px; font-weight: 700; color: ${theme.primary}; line-height: 1.25; text-align: center;">${escapeHtml(c.num)}</p><p style="margin: 0 0 4px 0; font-family: ${BODY_FONT}; font-size: 13px; font-weight: 700; color: ${theme.titleInk}; letter-spacing: 1px; line-height: 1.4; text-align: center;">${escapeHtml(c.label)}</p><p style="margin: 0; font-family: ${BODY_FONT}; font-size: 11px; color: ${theme.captionGray}; line-height: 1.5; text-align: center;">${escapeHtml(c.desc)}</p></section></section>`).join('')}</section>`);
+        }
+        return `<section style="margin: 14px 0 22px 0; box-sizing: border-box;">${rows.join('')}</section>`;
+      };
+
+      const renderSteps = lines => {
+        const items = lines.map(l => l.trim().replace(/^[-*•●]\s*/, '')).filter(Boolean).map((l, idx) => {
+          const p = l.split(/\s*(?:\||｜)\s*/);
+          return p.length >= 3 ? { num: p[0], title: p[1], desc: p.slice(2).join('｜') } : { num: String(idx + 1).padStart(2, '0'), title: p[0] || '', desc: p[1] || '' };
+        });
+        return `<section style="margin: 16px 0 22px 0; box-sizing: border-box;">${items.map(it => `<section style="margin: 0 0 12px 0; padding: 15px 16px; background-image: linear-gradient(90deg, ${theme.softBg} 0%, #FFFFFF 45%); border: 1px solid ${theme.borderLight}; border-radius: 10px; display: flex; flex-flow: row nowrap; align-items: flex-start; box-sizing: border-box;"><section style="flex: 0 0 auto; width: 32px; height: 32px; line-height: 32px; border-radius: 8px; background-image: ${theme.badgeGradient}; text-align: center; margin-right: 12px; margin-top: 2px;"><span style="font-family: ${SERIF_FONT}; font-size: 14px; font-weight: 700; color: #FFFFFF;">${escapeHtml(it.num)}</span></section><section style="flex: 1 1 auto; text-align: justify;"><p style="margin: 0 0 4px 0; font-family: ${BODY_FONT}; font-size: 15px; font-weight: 700; color: ${theme.primaryDeep}; letter-spacing: 1.5px; line-height: 1.5; text-align: left;">${escapeHtml(it.title)}</p><p style="margin: 0; font-family: ${BODY_FONT}; font-size: 14px; color: ${theme.bodyText}; letter-spacing: 1.5px; line-height: 1.85; text-align: justify;">${renderInline(it.desc, theme)}</p></section></section>`).join('')}</section>`;
+      };
+
+      const renderHonor = (lines, label) => `<section style="margin: 16px 0 20px 0; padding: 16px 18px; background-image: linear-gradient(135deg, ${theme.softBg} 0%, #FFF8F2 100%); border: 1px solid ${theme.borderPink}; border-left: 4px solid ${theme.warmAccent}; border-radius: 0 10px 10px 0; box-sizing: border-box;"><p style="margin: 0 0 6px 0; text-align: left;"><span style="display: inline-block; padding: 2px 10px; border-radius: 20px; background-image: ${theme.badgeGradient}; font-family: ${BODY_FONT}; font-size: 12px; font-weight: 700; color: #FFFFFF; letter-spacing: 1.5px;">${renderHibiscus(16, 'margin: 0 4px 0 0;')}${escapeHtml(label || '荣誉记录')}</span></p><p style="margin: 0; font-family: ${BODY_FONT}; font-size: 14px; line-height: 1.9; letter-spacing: 1.5px; color: ${theme.titleInk}; text-align: justify;">${renderInline(lines.map(l => l.trim()).filter(Boolean).join(' '), theme)}</p></section>`;
+
+      const renderSignature = lines => {
+        const imgs = extractImages(lines);
+        const texts = lines.filter(l => l.trim() && !/^!\[/.test(l.trim()));
+        return `<section style="margin: 12px 0 24px 0; text-align: center; box-sizing: border-box;">${imgs.map(img => `<section style="margin: 0 auto 10px auto; width: 170px; text-align: center; line-height: 0;">${makeImg(img, 'width: 100%; height: auto; display: block; margin: 0 auto;')}</section>`).join('')}${texts.map((t, idx) => `<p style="margin: 0 0 ${idx < texts.length - 1 ? '4px' : '0px'} 0; font-family: ${BODY_FONT}; font-size: ${idx === 0 ? '13px' : '12px'}; letter-spacing: 2px; color: ${idx === 0 ? theme.primaryDeep : theme.captionGray}; text-align: center; line-height: 1.7;">${escapeHtml(t.trim())}</p>`).join('')}</section>`;
+      };
+
+      const bannerHtml = !opts.showBanner ? '' : (bannerImage
+        ? `<section style="margin: 0 0 14px 0; text-align: center; line-height: 0;"><img src="${escapeHtml(bannerImage)}" alt="${escapeHtml(brandTitle)}" style="width: 100%; height: auto; display: block; border-radius: 6px;" /></section>`
+        : `<section style="margin: 0 0 14px 0; padding: 20px 16px 18px 16px; background-image: ${theme.bannerGradient}; border-radius: 10px; border: 1px solid ${theme.borderLight}; text-align: center; box-sizing: border-box;"><section style="margin: 0 0 8px 0; text-align: center;"><span style="display: inline-block; font-size: 10px; letter-spacing: 1px; max-width: 100%; line-height: 1.5; color: ${theme.primary}; padding: 2px 12px; border-radius: 20px; background-color: rgba(255, 255, 255, 0.78); border: 1px solid ${theme.borderPink};">${renderHibiscus(16, 'margin: 0 4px 0 0;')} ${escapeHtml(brandEn)} ${renderHibiscus(16, 'margin: 0 0 0 4px;')}</span></section><p style="margin: 4px 0 6px 0; font-family: ${SERIF_FONT}; font-size: 24px; font-weight: 700; letter-spacing: 6px; color: ${theme.primaryDeep}; text-align: center; line-height: 1.35;">${escapeHtml(brandTitle)}</p><section style="display: flex; align-items: center; justify-content: center; margin: 4px 0 0 0;"><span style="display: inline-block; width: 28px; height: 1px; background-color: ${theme.lineColor};"></span><span style="display: inline-block; padding: 0 10px; font-size: 13px; letter-spacing: 4px; color: ${theme.primary}; font-family: ${BODY_FONT};">${escapeHtml(brandSlogan)}</span><span style="display: inline-block; width: 28px; height: 1px; background-color: ${theme.lineColor};"></span></section></section>`
+      );
+
+      const lines = body.split('\n');
+      const blocks = [];
+      const singleImgRe = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/;
+      let i = 0, hasContent = false, followDone = false, articleTitle = meta.title || '';
+
+      while (i < lines.length) {
+        const trimmed = lines[i].trim();
+        if (!trimmed) { i++; continue; }
+
+        const cm = trimmed.match(/^:::\s*([a-zA-Z0-9_-]+)(?:\s+(.*))?$/);
+        if (cm) {
+          const type = cm[1].toLowerCase(), arg = (cm[2] || '').trim(), inner = [];
+          i++;
+          while (i < lines.length && lines[i].trim() !== ':::') { inner.push(lines[i]); i++; }
+          if (i < lines.length && lines[i].trim() === ':::') i++;
+          if (type === 'lead') {
+            blocks.push(renderLead(inner.join('\n').split(/\n\s*\n/).map(s => s.replace(/\n/g, ' ').trim()).filter(Boolean), arg));
+            hasContent = true;
+          } else if (type === 'overlap') { blocks.push(renderOverlap(extractImages(inner), arg)); hasContent = true; }
+          else if (type === 'grid2' || type === 'grid4') { blocks.push(renderGrid2(extractImages(inner), arg)); hasContent = true; }
+          else if (type === 'swipe' || type === 'gallery') { blocks.push(renderSwipe(extractImages(inner), arg)); hasContent = true; }
+          else if (type === 'ending') {
+            const ps = inner.filter(l => l.trim()).map(l => `<p style="margin: 0; padding: 0; text-align: center; font-family: ${BODY_FONT}; font-size: 15px; line-height: 2.1; letter-spacing: 2px; color: ${theme.bodyText};">${renderInline(l.trim(), theme)}</p>`).join('');
+            blocks.push(`<section style="margin: 26px 0 14px 0; text-align: center;">${ps}<p style="margin: 12px 0 0 0; text-align: center; line-height: 1;">${renderHibiscus(28)}</p></section>`);
+            hasContent = true;
+          } else if (type === 'stats') { blocks.push(renderStats(inner)); hasContent = true; }
+          else if (type === 'steps') { blocks.push(renderSteps(inner)); hasContent = true; }
+          else if (type === 'honor') { blocks.push(renderHonor(inner, arg)); hasContent = true; }
+          else if (type === 'signature') { blocks.push(renderSignature(inner)); hasContent = true; }
+          else if (type === 'history') {
+            if (!followDone) { blocks.push(renderFollow()); followDone = true; }
+            blocks.push(renderHistory(inner));
+          } else if (type === 'more') {
+            if (!followDone) { blocks.push(renderFollow()); followDone = true; }
+            blocks.push(renderMore(inner));
+          }
+          continue;
+        }
+
+        if (/^#\s+/.test(trimmed)) { if (!articleTitle) articleTitle = trimmed.replace(/^#\s+/, '').trim(); i++; continue; }
+        if (/^##\s+/.test(trimmed)) { blocks.push(renderArch(trimmed.replace(/^##\s+/, ''))); hasContent = true; i++; continue; }
+        if (/^###\s+/.test(trimmed)) {
+          blocks.push(`<section style="margin: 24px 0 14px 0;"><section style="display: inline-block; padding: 4px 14px 4px 10px; background-color: ${theme.softBg}; border-left: 3px solid ${theme.primary}; border-radius: 0 14px 14px 0;"><span style="font-family: ${BODY_FONT}; font-size: 15px; font-weight: bold; letter-spacing: 1.5px; color: ${theme.primaryDeep};">${renderHibiscus(16, 'margin: 0 5px 0 0;')}${escapeHtml(trimmed.replace(/^###\s+/, '').trim())}</span></section></section>`);
+          hasContent = true; i++; continue;
+        }
+        if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
+          blocks.push(`<section style="margin: 22px 0; text-align: center;"><span style="display: inline-block; width: 32%; height: 1px; background-color: ${theme.borderLight}; vertical-align: middle;"></span><span style="display: inline-block; padding: 0 10px; vertical-align: middle; line-height: 0;">${renderHibiscus(22)}</span><span style="display: inline-block; width: 32%; height: 1px; background-color: ${theme.borderLight}; vertical-align: middle;"></span></section>`);
+          i++; continue;
+        }
+        if (trimmed.startsWith('>')) {
+          const ql = [];
+          while (i < lines.length && lines[i].trim().startsWith('>')) { ql.push(lines[i].trim().replace(/^>\s?/, '')); i++; }
+          if (!hasContent) blocks.push(renderLead(ql.join('\n').split(/\n\s*\n/).map(s => s.replace(/\n/g, ' ').trim()).filter(Boolean)));
+          else {
+            const cLines = ql.filter(Boolean);
+            let sp = '';
+            const bLines = [...cLines];
+            const sm = bLines[0] && bLines[0].match(/^(?:\*\*)?([^｜|*]{2,10})(?:\*\*)?\s*[｜|]\s*(.+)$/);
+            if (sm) { sp = sm[1].trim(); bLines[0] = sm[2].trim(); }
+            const ps = bLines.map((l, idx) => `<p style="margin: 0 0 ${idx < bLines.length - 1 ? '8px' : '0px'} 0; padding: 0; font-family: ${BODY_FONT}; font-size: 14.5px; line-height: 1.95; letter-spacing: 1.5px; color: #4A373F; text-align: justify;">${renderInline(l, theme)}</p>`).join('');
+            if (sp) {
+              blocks.push(`<section style="margin: 16px 0 22px 0; padding: 14px 18px 12px 16px; background-image: linear-gradient(135deg, ${theme.softBg} 0%, #FFFDFE 100%); border: 1px solid ${theme.borderLight}; border-radius: 12px; box-sizing: border-box;"><section style="display: flex; flex-flow: row nowrap; align-items: center; margin: 0 0 8px 0;"><span style="display: inline-block; font-family: Georgia, 'Times New Roman', 'Songti SC', serif; font-size: 46px; font-weight: 700; line-height: 0.72; color: ${theme.dotColor}; margin-right: 8px; padding-top: 10px;">“</span><span style="display: inline-block; padding: 3px 11px 3px 8px; border-radius: 999px; background-color: ${theme.highlightBar}; color: ${theme.primaryDeep}; font-family: ${BODY_FONT}; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; white-space: nowrap;">${renderHibiscus(16, 'margin: 0 4px 0 0;')}${escapeHtml(sp)}</span><section style="flex: 1 1 auto; height: 1px; background-color: ${theme.borderLight}; margin-left: 10px;"></section></section><section style="padding: 0 6px 0 22px;">${ps}</section><p style="margin: 2px 0 -4px 0; padding-right: 2px; text-align: right; font-family: Georgia, 'Times New Roman', 'Songti SC', serif; font-size: 32px; font-weight: 700; line-height: 0.65; color: ${theme.borderPink};">”</p></section>`);
+            } else {
+              blocks.push(`<section style="margin: 16px 0 22px 0; padding: 14px 18px 12px 16px; background-image: linear-gradient(135deg, ${theme.softBg} 0%, #FFFDFE 100%); border: 1px solid ${theme.borderLight}; border-radius: 12px; box-sizing: border-box;"><section style="display: flex; flex-flow: row nowrap; align-items: flex-start;"><span style="flex: 0 0 auto; display: inline-block; font-family: Georgia, 'Times New Roman', 'Songti SC', serif; font-size: 42px; font-weight: 700; line-height: 0.8; color: ${theme.dotColor}; margin-right: 10px; padding-top: 6px;">“</span><section style="flex: 1 1 auto;">${ps}</section></section><p style="margin: 2px 0 -4px 0; padding-right: 2px; text-align: right; font-family: Georgia, 'Times New Roman', 'Songti SC', serif; font-size: 30px; font-weight: 700; line-height: 0.65; color: ${theme.borderPink};">”</p></section>`);
+            }
+          }
+          hasContent = true; continue;
+        }
+        if (trimmed.startsWith('|') && i + 1 < lines.length && /^\|?[\s:|-]+\|?$/.test(lines[i + 1].trim())) {
+          const tl = [];
+          while (i < lines.length && lines[i].trim().startsWith('|')) { tl.push(lines[i]); i++; }
+          const rows = tl.map(l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim())).filter(r => !r.every(c => /^:?-+:?$/.test(c)));
+          if (rows.length) {
+            const [head, ...rest] = rows;
+            blocks.push(`<table style="width: 100%; border-collapse: collapse; margin: 16px 0 20px 0;"><thead><tr>${head.map((c, idx) => `<th style="padding: 9px 10px; background-color: ${theme.softBg}; color: ${theme.primaryDeep}; font-size: 13px; font-weight: bold; border: 1px solid ${theme.borderLight}; text-align: left;${idx === 0 ? ' white-space: nowrap; width: 28%;' : ''}">${renderInline(c, theme)}</th>`).join('')}</tr></thead><tbody>${rest.map(r => `<tr>${r.map((c, idx) => `<td style="padding: 9px 10px; background-color: #FFFFFF; color: ${theme.bodyText}; font-size: 13px; line-height: 1.7; border: 1px solid ${theme.borderLight}; text-align: left;${idx === 0 ? ' white-space: nowrap; font-weight: 500; color: ' + theme.primaryDeep + ';' : ''}">${renderInline(c, theme)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+          }
+          hasContent = true; continue;
+        }
+        if (/^[-*+]\s+/.test(trimmed) || /^\d+\.\s+/.test(trimmed)) {
+          const ordered = /^\d+\.\s+/.test(trimmed), items = [];
+          while (i < lines.length) {
+            const cur = lines[i].trim();
+            if (ordered && /^\d+\.\s+/.test(cur)) { items.push(cur.replace(/^\d+\.\s+/, '')); i++; }
+            else if (!ordered && /^[-*+]\s+/.test(cur)) { items.push(cur.replace(/^[-*+]\s+/, '')); i++; }
+            else break;
+          }
+          blocks.push(`<section style="margin: 10px 0 18px 0;">${items.map((t, idx) => `<p style="margin: 0 0 8px 0; padding-left: 4px; font-family: ${BODY_FONT}; font-size: 15px; line-height: 1.95; letter-spacing: 1.5px; color: ${theme.bodyText}; text-align: justify;">${ordered ? `<span style="color: ${theme.primary}; font-weight: bold; margin-right: 6px;">${idx + 1}.</span>` : renderHibiscus(16, 'margin: 0 6px 0 0;')}${renderInline(t, theme)}</p>`).join('')}</section>`);
+          hasContent = true; continue;
+        }
+        if (singleImgRe.test(trimmed)) {
+          const group = [];
+          let j = i;
+          while (j < lines.length) {
+            const t = lines[j].trim();
+            if (!t) { if (j + 1 < lines.length && singleImgRe.test(lines[j + 1].trim())) { j++; continue; } break; }
+            const m = t.match(singleImgRe);
+            if (m) { group.push({ alt: m[1].trim(), src: m[2].trim(), title: (m[3] || '').trim() }); j++; }
+            else break;
+          }
+          i = j;
+          let gCap = '';
+          if (i < lines.length && /^\*([^*]+)\*$/.test(lines[i].trim())) { gCap = lines[i].trim().slice(1, -1).trim(); i++; }
+          if (!opts.autoGroupImages || group.length === 1) {
+            for (const g of group) { if (gCap && !g.alt) g.alt = gCap; blocks.push(renderSingleImg(g)); }
+          } else if (group.length === 2 || group.length === 4) {
+            blocks.push(renderGrid2(group, gCap || group.map(x => x.alt).find(a => a && a !== '图片') || ''));
+          } else {
+            blocks.push(renderSwipe(group, gCap || group.map(x => x.alt).find(a => a && a !== '图片') || ''));
+          }
+          hasContent = true; continue;
+        }
+
+        const pBuf = [];
+        while (i < lines.length) {
+          const cur = lines[i].trim();
+          if (!cur || cur.startsWith(':::') || /^#{1,3}\s+/.test(cur) || cur.startsWith('>') || cur.startsWith('|') || /^[-*+]\s+/.test(cur) || /^\d+\.\s+/.test(cur) || /^(-{3,}|\*{3,})$/.test(cur) || singleImgRe.test(cur)) break;
+          pBuf.push(cur); i++;
+        }
+        if (pBuf.length) {
+          blocks.push(`<p style="margin: 0 0 18px 0; padding: 0; font-family: ${BODY_FONT}; font-size: 15px; line-height: 2; letter-spacing: 2px; color: ${theme.bodyText}; text-align: justify;">${renderInline(pBuf.join(' '), theme)}</p>`);
+          hasContent = true;
+        }
+      }
+
+      if (!followDone) blocks.push(renderFollow());
+      return {
+        title: articleTitle || '天府芙蓉园推送预览',
+        theme,
+        imageCount,
+        html: `<section style="font-family: ${BODY_FONT}; font-size: 15px; letter-spacing: 2px; line-height: 2; color: ${theme.bodyText}; padding: 0 5px; text-align: justify; background-color: #FFFFFF; box-sizing: border-box;">${bannerHtml}${blocks.join('\n')}</section>`
+      };
+    }
+
+    const REPORT_2026_MD = "---\ntitle: 一园芙蓉，四季用心｜天府芙蓉园2026年度回顾\npreset: zui-furong\nbrandTitle: 天府芙蓉园\nbrandSlogan: 一园芙蓉 · 四季用心\nbrandEn: 2026 · TIANFU HIBISCUS PARK\nfollowTitle: 长按关注 · 天府芙蓉园\nfollowSubtitle: 2027，小芙云还在芙蓉园等你\n---\n\n# 一园芙蓉，四季用心｜天府芙蓉园2026年度回顾\n\n:::lead 小芙云想对你说\n亲爱的市民朋友、游客朋友，以及关心支持芙蓉园的各有关单位：\n\n见字如面。我是**小芙云**。2026年，我们守着这座公园，把一件件寻常小事做到了岁末。\n\n这一年，**115场**活动在这里举办，直接参与**5万余人次**；**3605件**报事报修，件件有着落。\n:::\n\n![2026年，天府芙蓉园](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_02.jpg?v=20261225d)\n\n## 数说2026 | 这一年的芙蓉答卷\n\n:::stats\n- 115场 | 活动开展 | 直接参与 5万余人次\n- 3605件 | 报事报修 | 线上 2654 件 · 线下 951 件\n- 0起 | 安全生产责任事故 | 处置突发应急事件 26 起 · 完结率 100%\n- 3500株 | 木芙蓉扦插成活 | 微苗圃产出 7.2万株\n- 100万+次 | 全平台累计播放 | 官方媒体报道 28 篇 · 粉丝同比 +77%\n- 15场 | 学校及幼儿园活动 | 近千人次参与\n:::\n\n## 01 花开有声 | 让公园成为共享的城市客厅\n\n2026年，**115场**活动在这里开展。从==第八届芙蓉花季==到亲子跑、公益健步走，全民共享满园欢乐。\n\n![第八届芙蓉花季启幕](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_03.jpg?v=20261225d)\n\n:::grid2 满园欢乐：花季游园、七夕颁证、绿道骑行、研学劳动与公益同行\n![七夕颁证](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_04.jpg?v=20261225d)\n![绿道骑行](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_05.jpg?v=20261225d)\n![趣味亲子跑](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_06.jpg?v=20261225d)\n![职工健步走](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_07.jpg?v=20261225d)\n![花季汉服游园](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_act_01.jpg?v=20261225d)\n![芙蓉花季舞台](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_act_02.jpg?v=20261225d)\n![公益防癌健步走](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_act_03.jpg?v=20261225d)\n![校园研学劳动](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_act_04.jpg?v=20261225d)\n:::\n\n## 02 四季有景 | 把生态答卷写在草木之间\n\n推窗见绿、入园见花。2026年，绿化团队把养护做细，把生态做活。\n\n:::grid2 四季有花，处处皆景\n![花海打卡](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_08.jpg?v=20261225d)\n![紫藤花境](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_09.jpg?v=20261225d)\n![粉色花径](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_10.jpg?v=20261225d)\n![夏日荷塘](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_11.jpg?v=20261225d)\n![蓝花楹大道](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_12.jpg?v=20261225d)\n![木芙蓉盛放](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_13.jpg?v=20261225d)\n:::\n\n今年，**3500株**木芙蓉扦插成活，微苗圃产出**7.2万株**；绿化垃圾堆肥减量**25%**，累计节省养护成本**15.5万元**。\n\n:::overlap 扦插育苗，用心养护 · 自然课堂，快乐成长\n![扦插育苗，用心养护](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_14.jpg?v=20261225d)\n![自然课堂，快乐成长](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_15.jpg?v=20261225d)\n:::\n\n:::grid2 左：微更新前 ｜ 右：微更新后\n![微更新前](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_16.jpg?v=20261225d)\n![微更新后](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_17.jpg?v=20261225d)\n![长星桥更新中](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_upd_before.jpg?v=20261225d)\n![长星桥焕新后](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_upd_after.jpg?v=20261225d)\n:::\n\n## 03 平安有底 | 把安心做在每一天\n\n我们联合多部门开展应急演练，累计参与**500余人次**。\n\n![演练现场](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_18.jpg?v=20261225d)\n\n全年妥善处置应急事件**26起**，完结率**100%**；安全生产责任事故**0起**。\n\n团队持续做好设施巡检、维修和应急抢修，累计整改安全隐患**200余项**。\n\n![多方联动，守护安心](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_19.jpg?v=20261225d)\n\n## 04 服务有温度 | 把游客的小事放在心上\n\n全年报事报修**3605件**，线上**2654件**、线下**951件**；投诉**39起**，全部按期办结，回访满意度**100%**。\n\n![游客中心，有事找小芙云](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_20.jpg?v=20261225d)\n\n游客中心提供咨询导览、失物登记、物品招领、母婴室、免费便民物资借用及自助服务。\n\n:::swipe 夏送清凉、冬送温暖，守护每一份坚守\n![夏送清凉](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_21.jpg?v=20261225d)\n![冬送温暖](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_22.jpg?v=20261225d)\n![暖心慰问](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_23.jpg?v=20261225d)\n![夏日清凉](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_24.jpg?v=20261225d)\n![一线关怀](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_25.jpg?v=20261225d)\n![节日问候](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_26.jpg?v=20261225d)\n:::\n\n## 05 同行有光 | 每一份认可，都是前行的动力\n\n这一年，项目收到**感谢信6封、锦旗3面、荣誉1项**。\n\n- **成都市武侯区公园城市建设和城市更新局**\n- **武侯区金花桥街道芙蓉园社区党委、居委会**\n- **成都市抗癌协会**\n- **成都市武侯商旅投资有限公司**\n\n:::honor 荣誉记录\n“**芙蓉天香**”荣获第四批“**成都礼物**”称号。\n:::\n\n:::swipe 锦旗与来信，都是肯定\n![公园城市建设和城市更新局感谢信](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_honor_01.jpg?v=20261225d)\n![恪尽职守寻失物锦旗合影](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_honor_02.jpg?v=20261225d)\n![芙蓉园社区感谢信](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_honor_03.jpg?v=20261225d)\n![助力婚姻服务体验锦旗合影](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_honor_04.jpg?v=20261225d)\n![武侯商旅4A景区表扬信](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_honor_05.jpg?v=20261225d)\n![游客中心赠感谢信合影1](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_honor_06.jpg?v=20261225d)\n![成都市抗癌协会感谢信](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_honor_07.jpg?v=20261225d)\n![游客中心赠感谢信合影2](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_honor_08.jpg?v=20261225d)\n:::\n\n## 展望 2027 | 把这座公园继续守护好\n\n:::steps\n- 01 | 守牢安全底线 | 完善预案，常态演练，抓细巡检。\n- 02 | 提升游园体验 | 对标4A标准，优化设施与服务。\n- 03 | 讲好芙蓉故事 | 办好芙蓉花季，深化科普研学。\n:::\n\n---\n\n![2027，小芙云还在芙蓉园等你](https://aerofugia-lang.github.io/tianfu-furong-2026/images_web/img_31.jpg?v=20261225d)\n\n:::ending\n感谢每一位来到芙蓉园的你\n谢谢每一次相遇\n是你们的脚步，让这座公园有了温度；\n2027，小芙云还在芙蓉园等你。\n祝大家新年顺遂，四季安康！\n:::\n\n:::signature\n天府芙蓉园 · 小芙云\n2026年12月\n:::\n";
+    const DEMO_MD = `# 一年好景在身边 · 天府芙蓉园的“粉红浪漫”
+
+:::lead
+四季流转，回头看看这一年，不少温柔的变化就发生在天府芙蓉园的步履之间：万株芙蓉随光影变幻三色；熟悉的草坪长出了新鲜的露营与市集场景；老少皆宜的慢步道旁，藏着城市最松弛的烟火气……
+
+身边皆好景，日常有诗意。愿这组游园记忆，能让你在烂漫芙蓉花影里，遇见成都公园城市最温柔的打开方式。
+:::
+
+成都人的周末松弛感，总少不了天府芙蓉园的一席之地。过去一年中，这片以“芙蓉文化”为底色的生态公园持续焕新，不断叠加新花境、新场景、新体验。
+
+![天府芙蓉园秋日花海全景](https://mmbiz.qpic.cn/sz_mmbiz_jpg/x3KhuIa4ia2CibiaXyBUCiay18Okod2upGMv1rcMibesEtoUCvTJ5WCE7aLTDJ2icursUejubb7WGkekLuG1ZxJp68RwHTLb39UGibcdBjvG526Z24/640?wx_fmt=jpeg&from=appmsg)
+
+今天就跟随小芙的脚步，解锁天府芙蓉园里的宝藏新场景，看看家门口的粉红花海里，藏着多少惊喜。
+
+## 三醉芙蓉次第开 | 生态花境里长出诗意日常
+
+秋风拂过锦官城，天府芙蓉园便迎来了高光时刻。园区栽植了**30余个珍稀芙蓉品种、逾6万株芙蓉花**，晨白、午粉、暮红，“三醉芙蓉”一日三变，把浪漫写满了林荫道。
+
+沿主游线漫步，花径与草坪自然过渡，随手一拍都是自带柔光滤镜的秋日大片。家住武侯区的陈女士几乎每周都带家人来散步：“不用跑远，推门见花海，走累了就在草坪边喝杯咖啡，比逛商圈舒服多了。”
+
+:::overlap 芙蓉花径与林间咖啡小筑
+![芙蓉花径](https://mmbiz.qpic.cn/sz_mmbiz_jpg/x3KhuIa4ia2CFoNGbS8jznNOPVibKbRF7plE5myVv9ruKsro74AwGn8qiboYDCzvdcutrhM9ia1VPdZtlvoG8EoLuO48NQkwEvu2ZtyJqF7h1KQ/640?wx_fmt=jpeg&from=appmsg)
+![林间咖啡](https://mmbiz.qpic.cn/sz_mmbiz_jpg/x3KhuIa4ia2BaEabDXwlsbwzwz2DD51IuRgCC4G74BicgwXVeR3CfW2Atr3ia7Ficv1uNrIrhGicQj6U4D6B29Z2dJqP58R6OCZ5c3aKX7EXGYJk/640?wx_fmt=jpeg&from=appmsg)
+:::
+
+不再只是单一的赏花踏青，园区通过打造四季花境与微更新消费空间，让每一处林下角落都变得可驻足、可打卡、可分享。
+
+:::grid2 园内春日花境与林下休憩角
+![花境一隅](https://mmbiz.qpic.cn/mmbiz_jpg/x3KhuIa4ia2C1zju2licOIsnhIgzsMLHrkzVBoCd8uvHPicib3gGK62194jQA8Qia2O80Z4gIbSicJDZbiaTiclZVH73E9SPSlrmJoUPtnkgCtU65QU/640?wx_fmt=jpeg&from=appmsg)
+![林下休憩](https://mmbiz.qpic.cn/sz_mmbiz_jpg/x3KhuIa4ia2DWuW5H6ranGMibmLrKn7Oqd6rJcDhCjgzD9MJEx9afzianhyUObF6faqPWPEYUAU3MrMfN5wasfgTTSTYC5RV29ibJFHwD6VYiaBo/640?wx_fmt=jpeg&from=appmsg)
+:::
+
+## 场景持续深化 | 粉红花海解锁多元玩法
+
+从白日赏花到落日野餐，天府芙蓉园的体验边界在这一年持续拓展，玩法越来越丰富。
+
+园区大草坪早已成为城西亲子家庭与年轻人的宝藏聚集地。周末搭起一顶天幕，在微风里听一场草坪音乐会，顺手逛逛**芙蓉文创市集**，不用远赴郊外，就能收获一整天的度假松弛感。
+
+:::swipe 滑动解锁天府芙蓉园多元游园瞬间
+![画面1](https://mmbiz.qpic.cn/mmbiz_jpg/x3KhuIa4ia2Dek7aXIWNMOv4jseqG44Z8W7RxELYl87EZqGibGntw4AGtcS6vSjIVuWTDSZoE2DGicPiaLLaRxfNctxEhTbEBjjJZXBHEAibud9A/640?wx_fmt=jpeg&from=appmsg)
+![画面2](https://mmbiz.qpic.cn/mmbiz_jpg/x3KhuIa4ia2BwpiaCm9Mn96onpErQ3a4fKOGWXZibnALSMA7otGhEUTUicLXVMicMI6Pw2PNxIfhSsR4FHJLLd1wBqVp7o0HnPUwzoXHEHLjv6Ik/640?wx_fmt=jpeg&from=appmsg)
+![画面3](https://mmbiz.qpic.cn/mmbiz_jpg/x3KhuIa4ia2BI7nuOrSlnMUu3Rqy0d3TkYqU5yQg7VuCFfyVfo7TT03dtzpjkZd0gd6lTicIZMBWicqwajxgIqQyY6ZDky0IdvTQHjicTpw7VQw/640?wx_fmt=jpeg&from=appmsg)
+![画面4](https://mmbiz.qpic.cn/mmbiz_jpg/x3KhuIa4ia2AMMpiaibhCxC3JOc3CH9R7uSAibbymFKd1CM1SBaSzib9WdXGXB20z5knIJhO0LORnVuHHbquiaGE0v32RFCmsVWy2ibF5qkby5iarKY/640?wx_fmt=jpeg&from=appmsg)
+:::
+
+更让人期待的是，精彩活动还将接力上线。本周末起，==天府芙蓉园游园花朝季==将在主广场正式启幕，非遗手作、国风巡游、草坪落日音乐会轮番上演，陪成都人热热闹闹迎新季。
+
+### 游园实用贴士
+
+| 项目 | 详情说明 |
+| --- | --- |
+| 开放时间 | 全天免费开放（园区内专项展览/活动以现场为准） |
+| 交通指引 | 地铁 10 号线华兴站 / 9 号线簇桥站换乘接驳或骑行直达 |
+| 推荐打卡 | 芙蓉花海步道、生态大草坪、林间文创咖啡馆 |
+
+## 满园皆好景 | 把温柔日常嵌入芙蓉花影
+
+一个个用心打磨的公园场景，拼起了天府芙蓉园生机盎然的四季答卷。
+
+:::grid4 天府芙蓉园四时活动精彩定格
+![精彩1](https://mmbiz.qpic.cn/sz_mmbiz_jpg/x3KhuIa4ia2Doufp0f0NlubaCDcB5icGpKFnq4Hxn1uPLKrtbxhvsPaEwIsjYiczU9ciaqhGJQwXzevIEW81FglYyO9yjCX99snwS7INQmZAAUM/640?wx_fmt=jpeg&from=appmsg)
+![精彩2](https://mmbiz.qpic.cn/sz_mmbiz_jpg/x3KhuIa4ia2BppT5Mibxsia5EzwmhYMYO5QF32ZZ4vY0xK6yDofjFQpQrcj5ib2dQaiaibgGfg3LHBVzkDo5bFIkiabV3Om42icQAMibFqHCQcu6CXia8/640?wx_fmt=jpeg&from=appmsg)
+![精彩3](https://mmbiz.qpic.cn/sz_mmbiz_jpg/x3KhuIa4ia2CrVictziagUAAVewnN3HrolN2qcBmbvTIB8Uiafv84aBuE689tibcQEXsltekfWdqfNYia1ZRT3Z2h6Y5wYcsQmeXgBQsZubKGAGicY/640?wx_fmt=jpeg&from=appmsg)
+![精彩4](https://mmbiz.qpic.cn/sz_mmbiz_jpg/x3KhuIa4ia2Bk4JuB1cZoC9X6mcRMYEZUOklW9RPUzSc2yPSjCygRYP2SsicpNHTEVAxJgxcGc4tPy4GIKkF9BzHeMiaY8KmNiaAjUC1ISWo7eg/640?wx_fmt=jpeg&from=appmsg)
+:::
+
+从“公园+赏花”到“公园+露营市集”；从“公园+亲子研学”到“公园+国风夜游”，天府芙蓉园始终围绕市民的美好生活需求生长，让每一缕花香与微风，都成为成都人触手可及的小确幸。
+
+:::ending
+新的一年
+天府芙蓉园还会有更多浪漫的打开方式
+等着我们一起
+慢慢逛、慢慢遇见
+:::
+
+:::history
+- 一年好景在身边① | 秋日赏芙蓉全攻略，这份打卡地图请收好
+- 天府芙蓉园周末露营指南：天幕、咖啡与草坪音乐会一站配齐
+- 花重锦官城：为什么成都人如此偏爱“三醉芙蓉”？
+- 亲子遛娃好去处！周末来芙蓉园参加自然科普研学课
+:::
+
+:::more
+- 醉美芙蓉花期图鉴 | 四季花开不停，收藏天府芙蓉园赏花日历
+- 公园新场景合集 | 咖啡、露营、市集与非遗，解锁游园新玩法
+:::`;
+
+    const mdInput = document.getElementById('mdInput');
+    const presetSelect = document.getElementById('presetSelect');
+    const optBanner = document.getElementById('optBanner');
+    const optFollow = document.getElementById('optFollow');
+    const optAutoGroup = document.getElementById('optAutoGroup');
+    const articleContent = document.getElementById('articleContent');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewMpName = document.getElementById('previewMpName');
+    const presetHint = document.getElementById('presetHint');
+    const statusCounts = document.getElementById('statusCounts');
+
+    let brandConfig = JSON.parse(localStorage.getItem('furong_brand_cfg') || '{}');
+
+    function updatePreview() {
+      const md = mdInput.value;
+      localStorage.setItem('furong_online_draft_v6', md);
+      const res = renderFurongMarkdown(md, {
+        preset: presetSelect.value,
+        showBanner: optBanner.checked,
+        showFollowCard: optFollow.checked,
+        autoGroupImages: optAutoGroup.checked,
+        brandTitle: brandConfig.brandTitle || '',
+        brandSlogan: brandConfig.brandSlogan || '',
+        bannerImage: brandConfig.bannerImage || '',
+        qrImage: brandConfig.qrImage || '',
+      });
+      articleContent.innerHTML = res.html;
+      previewTitle.textContent = res.title;
+      previewMpName.textContent = brandConfig.brandTitle || '天府芙蓉园';
+      presetHint.textContent = res.theme.name;
+      const charLen = (articleContent.innerText || '').replace(/\s+/g, '').length;
+      statusCounts.textContent = `约 ${charLen} 字 · 正文配图 ${res.imageCount} 张`;
+    }
+
+    const SNIPPETS = {
+      lead: '\n:::lead\n在这里输入温柔的开篇导语……\n\n第二段导语，点出本期游园主题。\n:::\n',
+      arch: '\n## 主标题文字 | 副标题文字带粉色荧光底条\n',
+      h3: '\n### 游园打卡亮点\n',
+      overlap: '\n:::overlap 双图联合图注说明\n![图1](https://via.placeholder.com/800x960/FDE8F0/D4527E?text=Photo+1)\n![图2](https://via.placeholder.com/800x600/FFF0F5/D4527E?text=Photo+2)\n:::\n',
+      grid2: '\n:::grid2 并排双图图注说明\n![左图](https://via.placeholder.com/800x600/FDE8F0/D4527E?text=Left)\n![右图](https://via.placeholder.com/800x600/FFF0F5/D4527E?text=Right)\n:::\n',
+      grid4: '\n:::grid4 四宫格拼图图注说明\n![图1](https://via.placeholder.com/800x600/FDE8F0/D4527E?text=1)\n![图2](https://via.placeholder.com/800x600/FFF0F5/D4527E?text=2)\n![图3](https://via.placeholder.com/800x600/FCE3EC/D4527E?text=3)\n![图4](https://via.placeholder.com/800x600/FFF5F8/D4527E?text=4)\n:::\n',
+      swipe: '\n:::swipe 滑动查看精彩现场\n![图1](https://via.placeholder.com/800x600/FDE8F0/D4527E?text=Slide+1)\n![图2](https://via.placeholder.com/800x600/FFF0F5/D4527E?text=Slide+2)\n![图3](https://via.placeholder.com/800x600/FCE3EC/D4527E?text=Slide+3)\n:::\n',
+      stats: '\n:::stats\n- 115场 | 活动保障 | 直接参与 5万余人次\n- 3346件 | 报事报修 | 线上 2443 件 · 线下 903 件\n:::\n',
+      steps: '\n:::steps\n- 01 | 守牢安全底线 | 持续完善应急预案，常态化开展培训演练。\n- 02 | 提升游园体验 | 对标4A级旅游景区标准，持续改善设施环境。\n:::\n',
+      honor: '\n:::honor 荣誉记录\n==2026年1月==，“**芙蓉天香**”荣获第四批“**成都礼物**”称号。\n:::\n',
+      ending: '\n:::ending\n四季更迭\n天府芙蓉园总有新的风景\n等着我们一起\n慢慢逛、慢慢遇见\n:::\n',
+      history: '\n:::history\n- 往期精选文章标题一\n- 往期精选文章标题二\n:::\n',
+      more: '\n:::more\n- 专题名称 | 一句话简介吸引点击\n:::\n',
+    };
+
+    function insertAtCursor(text) {
+      const start = mdInput.selectionStart;
+      const end = mdInput.selectionEnd;
+      mdInput.value = mdInput.value.slice(0, start) + text + mdInput.value.slice(end);
+      mdInput.selectionStart = mdInput.selectionEnd = start + text.length;
+      mdInput.focus();
+      updatePreview();
+    }
+
+    function insertSnippet(key) {
+      if (SNIPPETS[key]) insertAtCursor(SNIPPETS[key]);
+    }
+
+    function loadReport2026() {
+      mdInput.value = REPORT_2026_MD;
+      updatePreview();
+    }
+    function resetDemo() {
+      mdInput.value = DEMO_MD;
+      updatePreview();
+    }
+
+    // 本地图片压缩转 Data URI 插入
+    function compressImageFile(file, maxWidth = 1080, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round(h * (maxWidth / w)); w = maxWidth; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFiles(files) {
+      if (!files || !files.length) return;
+      const lines = [];
+      for (const f of Array.from(files)) {
+        if (!f.type.startsWith('image/')) continue;
+        const dataUrl = await compressImageFile(f);
+        const name = f.name.replace(/\.[^.]+$/, '');
+        lines.push(`![${name}](${dataUrl})`);
+      }
+      if (lines.length) insertAtCursor('\n' + lines.join('\n') + '\n');
+      document.getElementById('imgFileInput').value = '';
+    }
+
+    // 拖拽上传图片
+    const editorWrap = document.getElementById('editorWrap');
+    editorWrap.addEventListener('dragover', e => { e.preventDefault(); editorWrap.classList.add('dragover'); });
+    editorWrap.addEventListener('dragleave', () => editorWrap.classList.remove('dragover'));
+    editorWrap.addEventListener('drop', e => {
+      e.preventDefault();
+      editorWrap.classList.remove('dragover');
+      if (e.dataTransfer.files?.length) handleFiles(e.dataTransfer.files);
+    });
+
+    // 一键复制到公众号（ClipboardItem text/html + Selection 双保险）
+    async function copyForWechat() {
+      const btn = document.getElementById('copyBtn');
+      const html = articleContent.innerHTML;
+      const plain = articleContent.innerText || '';
+      try {
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              'text/html': new Blob([html], { type: 'text/html' }),
+              'text/plain': new Blob([plain], { type: 'text/plain' }),
+            })
+          ]);
+          showCopied(btn);
+          return;
+        }
+        if (copyViaSelection(html)) { showCopied(btn); return; }
+        alert('当前浏览器暂不支持自动复制，请手动选中右侧预览区 Cmd+C 复制。');
+      } catch (err) {
+        if (copyViaSelection(html)) { showCopied(btn); return; }
+        alert('复制失败：' + err.message);
+      }
+    }
+
+    function copyViaSelection(html) {
+      if (!document.queryCommandSupported || !document.queryCommandSupported('copy')) return false;
+      const host = document.createElement('div');
+      host.contentEditable = 'true';
+      host.style.cssText = 'position:fixed;left:-99999px;top:0;opacity:0;pointer-events:none;';
+      host.innerHTML = html;
+      document.body.appendChild(host);
+      const sel = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(host);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      sel.removeAllRanges();
+      document.body.removeChild(host);
+      return ok;
+    }
+
+    function showCopied(btn) {
+      btn.innerHTML = '✅ 已复制！去公众号 Cmd+V 粘贴';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.innerHTML = '📋 一键复制到公众号'; btn.classList.remove('copied'); }, 3000);
+    }
+
+    function exportStandaloneHtml() {
+      const title = previewTitle.textContent || '天府芙蓉园推送预览';
+      const inner = articleContent.innerHTML;
+      const blobHtml = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>${escapeHtml(title)}</title><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#FDF2F6;font-family:"PingFang SC",sans-serif;padding:74px 16px 60px}.bar{position:fixed;top:0;left:0;right:0;background:#fff;border-bottom:1px solid #F6D2DF;padding:12px 20px;display:flex;justify-content:center;gap:16px;align-items:center;z-index:99}.btn{padding:9px 22px;border:none;border-radius:999px;background:linear-gradient(135deg,#EB7BA2,#D4527E);color:#fff;font-weight:600;cursor:pointer}.card{max-width:460px;margin:0 auto;background:#fff;border-radius:16px;padding:24px 18px;box-shadow:0 8px 30px rgba(190,90,125,.08)}</style></head><body><div class="bar"><strong>✿ 天府芙蓉园排版预览</strong><button class="btn" id="b" onclick="c()">📋 一键复制到公众号</button></div><div class="card" id="a">${inner}</div><script>async function c(){const el=document.getElementById('a'),b=document.getElementById('b');await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([el.innerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);b.textContent='✅ 已复制！去公众号粘贴';setTimeout(()=>b.textContent='📋 一键复制到公众号',3000)}<\/script></body></html>`;
+      const url = URL.createObjectURL(new Blob([blobHtml], { type: 'text/html;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title.replace(/[\\/:*?"<>|]/g, '_')}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openSettings() {
+      document.getElementById('cfgBrandTitle').value = brandConfig.brandTitle || '天府芙蓉园';
+      document.getElementById('cfgBrandSlogan').value = brandConfig.brandSlogan || '花重锦官 · 醉美芙蓉';
+      document.getElementById('cfgBannerUrl').value = brandConfig.bannerImage || '';
+      document.getElementById('cfgQrUrl').value = brandConfig.qrImage || '';
+      document.getElementById('settingsModal').classList.add('open');
+    }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+    function saveSettings() {
+      brandConfig = {
+        brandTitle: document.getElementById('cfgBrandTitle').value.trim(),
+        brandSlogan: document.getElementById('cfgBrandSlogan').value.trim(),
+        bannerImage: document.getElementById('cfgBannerUrl').value.trim(),
+        qrImage: document.getElementById('cfgQrUrl').value.trim(),
+      };
+      localStorage.setItem('furong_brand_cfg', JSON.stringify(brandConfig));
+      closeSettings();
+      updatePreview();
+    }
+
+    // 初始化
+    mdInput.value = localStorage.getItem('furong_online_draft_v6') || REPORT_2026_MD;
+    mdInput.addEventListener('input', updatePreview);
+    presetSelect.addEventListener('change', updatePreview);
+    optBanner.addEventListener('change', updatePreview);
+    optFollow.addEventListener('change', updatePreview);
+    optAutoGroup.addEventListener('change', updatePreview);
+    updatePreview();
+  </script>
+</body>
+</html>
